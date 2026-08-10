@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>建築結構 · 建築師考試策略顧問</title>
+<meta name="description" content="計算題的取捨、耐震觀念題的高 CP 值，以及申論怎麼挑邊站">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">建築結構</span>
+    <h1 class="art-title">建築結構</h1>
+    <p class="art-sub">計算題的取捨、耐震觀念題的高 CP 值，以及申論怎麼挑邊站</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <p>【建築師考試-建築結構】</p>
+      <hr>
+      <h2>像數學的騙局</h2>
+      <p>這科最大的陷阱，是它長得很像數學。</p>
+      <p>於是大部分人一打開就開始複習材料力學，翻靜力學課本，推公式，算彎矩，然後發現算一題要五分鐘，算完還不一定對，兩個禮拜過去了進度停在第三章，開始懷疑自己是不是不適合考建築師。</p>
+      <p>不是你不適合，是你走錯路。</p>
+      <p>你不是要會算結構，你是要在四個選項裡面選對一個。這兩件事的準備方法完全不一樣。真的要會算，那是結構技師在做的事，人家考三天你考一小時，你憑什麼在這裡跟他拼。</p>
+      <p>所以如果你沒有讀過結構，我會推薦的做法一樣是：直接裸寫考古題。</p>
+      <hr>
+      <h2>至少搞定一題申論題</h2>
+      <p>兩題都會就及格，只會一題是常態，兩題不會就回家。</p>
+      <p>這門要過的關鍵就是一個，會一題申論題，另一題能寫多少是多少，至少兩題加起來25分是關鍵，通常計算難系統就簡單。系統難計算就簡單，所以我們的策略就是把握兩邊最簡單的題型。</p>
+      <p>系統:耐震相關。</p>
+      <p>計算:靜定簡單的v-dia m-dia。</p>
+      <p>打開考卷兩題都不會其實可以提早交卷出來睡一覺了。</p>
+      <hr>
+      <h2>計算題要先分類，再決定放棄哪些</h2>
+      <p>這科跟法規、構造最大的差別，是它真的有計算題。但你要先搞清楚一件事：計算題不是一個類別，是三個。</p>
+      <p>第一類，30 秒內可以解完的。求反力、簡單力矩平衡、判斷靜定靜不定、算個慣性矩比值。這種一定要拿，尤其是常見的那種考法，而且要練到看到就有反射動作。</p>
+      <p>第二類，要推導、要畫圖、要三行以上算式的。這種直接跳過，先寫完整張再回頭看還有沒有時間，太複雜的我甚至建議不要學。</p>
+      <p>第三類，看不懂在問什麼的。猜，然後往下走，不要留戀。</p>
+      <p>有些人的問題是把第二類當成第一類在寫，一題卡五分鐘，卡三題就是十五分鐘，後面二十題觀念題直接沒時間好好判斷，然後檢討的時候還怪自己計算能力不好。</p>
+      <p>不是能力問題，是分配問題。你的分數是從重複考的題和觀念題來的，不是從計算題來的。</p>
+      <hr>
+      <h2>記關係，不記公式</h2>
+      <p>這招我在構造那篇講過，這科有些地方也適用。</p>
+      <p>你不需要記撓度公式長什麼樣子，你需要記的是：跨度增加，撓度是三次方在跑。</p>
+      <p>你不需要記慣性矩怎麼積分，你需要記的是：梁高比梁寬有用太多，因為高是三次方。</p>
+      <p>你不需要背週期公式，你需要記的是：質量越大週期越長，勁度越大週期越短。</p>
+      <p>考試考的是「哪個比較大」「加了會怎樣」「改成這樣是變好還是變差」，幾乎沒有一題是要你精算到明確數字的。你只要解題方向對，四個選項通常就剩一個合理。</p>
+      <p>一樣的原則：只記最極端的那個，不要記相對關係。你的腦容量沒那麼多，不要浪費在錯誤的地方。</p>
+      <hr>
+      <h2>耐震觀念題，是這科的法規</h2>
+      <p>如果你問我這科哪裡 CP 值最高，我會說是耐震。</p>
+      <p>軟弱層、短柱效應、扭轉不規則、韌性容量、隔震與消能、剪力牆配置、贅餘度——這些東西一出再出再出，而且幾乎都是純觀念，不用算，答案還很好判斷，因為它們背後全部是同一個邏輯：力要順順的往下走，不要在某一層突然卡住，不要讓某一邊硬另一邊軟。</p>
+      <p>你只要建立這個直覺，這一整區的題目就變成很好選。這區的分數拿好拿滿，加上申論題拿一半，60分機會就很高。</p>
+      <hr>
+      <h2>用身體去想結構</h2>
+      <p>一樣構造那篇說過，建築沒有脫離人的生活；結構這科也是，它就是物理現實，你一樣可以在考場用推的。</p>
+      <p>看到一根柱子中間被半截牆夾住，你想像一下地震來的時候它會怎麼晃——晃不動的那截不動，能動的那截被逼著承受全部變形，所以斷在那裡。這就是短柱效應，你不用背。</p>
+      <p>看到懸臂梁，你想像一下它會怎麼垮——上面被拉開，所以需要把鋼筋放上層。你也不用背。</p>
+      <p>看到一棟一樓挑空當停車場、二樓以上滿滿隔間牆的房子，你想像一下它哪裡會先壞。答案就在你眼前。</p>
+      <p>能用推論就不要用背的，背的東西會在考場上蒸發，想通的東西不會。</p>
+      <hr>
+      <h2>判斷法在這科一樣有效</h2>
+      <p>延續我之前講的林群祐判斷法，這科完全適用，甚至更好用。</p>
+      <p>出題老師要生一個錯誤選項，最省力的做法就是把「增加」改成「減少」、把「越大」改成「越小」、把「上緣」改成「下緣」。所以當你看到四個選項在講同一件事、只有方向不同的時候，那題通常就是在考你有沒有搞懂那個方向，跟你會不會算完全無關。</p>
+      <p>一樣的原則：看起來很專業、你完全看不懂的選項，通常是認真的；真正被動手腳的，往往是那句你讀得懂的敘述句。</p>
+      <p>還有一個這科特有的：如果選項是數字而且互為倍數關係，答案通常在中間兩個。 出題老師放兩個極端值進來，是為了讓不會的人有東西可以刪，不是為了給你選。</p>
+      <hr>
+      <h2>練習的節奏</h2>
+      <p>跟前面幾科一樣，我就不重複太多：</p>
+      <p>不看書，先裸寫 5 年。</p>
+      <p>統計你錯在哪一區（靜力？RC？鋼構？耐震？），不要平均分配時間，把力氣放在錯最多而且最常考的那區。</p>
+      <p>2 選 1、3 選 1 的時候標記起來，統計你的判斷準不準，讓數據告訴你該猜還是該想。</p>
+      <p>不會的丟 AI，問清楚「為什麼是這個方向」，不要問「公式怎麼推」，但AI很多東西是錯的，要有點鑑別能力。</p>
+      <p>重複，寫到每次選擇都能 35-45 分，你就進入有機會通過的階段了。</p>
+      <p>一樣不要把它弄得很正式，通勤寫幾題，空檔寫幾題，邊聽 Podcast 邊寫都可以。沒有負擔才走得長遠。</p>
+      <hr>
+      <h2>大格局的思維</h2>
+      <p>結構這科，是一個「花時間就會過」的科目。</p>
+      <p>但也正因為這樣，它跟法規、構造一樣危險——你會因為它有明確的進步感，就一直待在這裡，因為算對一題的成就感，比對著一張白紙想大設的空虛感舒服太多了。</p>
+      <p>不要選擇讓自己舒服的事，要選擇正確的事。</p>
+      <p>這科準備到穩定選擇40分以上就可以收手了，剩下的心力，請確實地花在大圖兩科。</p>
+      <p>學科每年抽到簡單的年份就會跟著過，但大圖不會自己過。（完整策略請參照我的置頂貼文）</p>
+      <p>一樣有問題都可以私訊我。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <a href="gouzao.html"><span class="lbl">← 上一篇</span><span>建築構造與施工</span></a>
+    <a href="huankong.html" class="to-right"><span class="lbl">下一篇 →</span><span>建築環境控制</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

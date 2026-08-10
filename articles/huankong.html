@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>建築環境控制 · 建築師考試策略顧問</title>
+<meta name="description" content="比較表只記最強和最嚴重，把身體放進那個空間去想">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">建築環境控制</span>
+    <h1 class="art-title">建築環境控制</h1>
+    <p class="art-sub">比較表只記最強和最嚴重，把身體放進那個空間去想</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <p>【建築師考試-建築環境控制】</p>
+      <p>先講清楚，一樣是 60 分的準備方法，如果你剩 3 科內，請在我的基礎上自行增加心力。</p>
+      <hr>
+      <h2>這科看起來最雜，其實最好猜</h2>
+      <p>環控是很多人心裡最沒底的一科。因為它範圍看起來大到誇張：光、熱、空氣、聲音，然後後面還接一整包設備——空調、給排水、電氣、消防、綠建築，每一塊都可以自成一本書。</p>
+      <p>於是你去買了一本厚到可以拿來墊螢幕的講義，翻到第三章熱傳導的時候人就沒了。</p>
+      <p>但我要告訴你一件事：這科是全部六科裡面，最不需要「知識」、最需要「常識」的一科。</p>
+      <p>因為環控考的東西，全部都是你身體每天在經歷的事。你知道夏天西曬很熱，你知道浴室鏡子會起霧，你知道空房間講話會有回音，你知道關窗比較安靜。這些就是答案。</p>
+      <p>所以第一步一樣：把課本扔掉，直接裸寫考古題。 你會很驚訝地發現，你在完全沒讀書的狀態下就能猜對一堆題目，因為你是人，你有在生活。</p>
+      <hr>
+      <h2>我在構造那篇答應過你的：只記最強和最嚴重</h2>
+      <p>我在構造那篇說過，不同材料之間的比對，你只需要記住那個材料「最重要的優點」和「最嚴重的缺點」，絕對不要去記相對關係。我也說了這招在環控非常好用。</p>
+      <p>現在來兌現。</p>
+      <p>環控整科最大的地雷，就是那些「比較表」。什麼玻璃的比較、吸音材的比較、空調系統的比較、光源的比較、遮陽方式的比較——你如果想把整張表背下來，你會死在這裡，而且背完三天就忘光。</p>
+      <p>正確的做法是每一個東西只記兩件事：它最厲害的那一點，和它最要命的那一點。</p>
+      <p>多孔質吸音材：最強是吸高頻，最要命是低頻幾乎沒用、而且不隔音。 Low-E 玻璃：最強是擋輻射熱，最要命是貴、而且擋不了熱橋。 外遮陽：最強是效果遠勝內遮陽，最要命是外觀跟維護。 冰水主機：最強是大空間效率高，最要命是初設成本與機房空間。</p>
+      <p>記到這個程度就夠了。因為考試只會考「最影響的那一個」，出題老師不會無聊到考你第三名跟第四名誰比較好。你只要知道頭跟尾，中間那些相對關係都可以現場推。</p>
+      <hr>
+      <h2>環控是身體的科目，不是腦袋的科目</h2>
+      <p>我在構造和結構那兩篇都講過，建築沒有脫離人的生活。環控是這句話的極致。</p>
+      <p>考熱環境的時候，你就想像你站在那個空間裡熱不熱。熱一定是從熱的地方往冷的地方跑，這一句就能解掉一大票題目——隔熱材該放哪一側、熱橋為什麼是問題、為什麼牆的內外溫差大就容易出事，全部同一個邏輯。</p>
+      <p>考結露的時候，你就想像浴室的鏡子。只要那個表面比空氣的露點還冷，水就會跑出來。 所以問你怎麼防結露，答案永遠是兩條路：讓表面別那麼冷（加隔熱），或讓空氣別那麼濕（加通風除濕）。看到選項在講這兩件事以外的，先刪。</p>
+      <p>考通風的時候，你就想像煙往哪裡跑。熱空氣往上、溫差越大越衝、高度差越大越衝。 煙囪效應這樣就講完了。</p>
+      <p>考音環境的時候，你就想像你在哪裡覺得吵。要隔音就要重、要密、不能有洞；要吸音就要輕、要鬆、要有孔。 這兩件事天生打架，所以「吸音材可以隔音」這種選項出現一次你就殺一次。</p>
+      <p>考光環境的時候，你就想像你在那個房間看不看得清楚、刺不刺眼。照度是量、眩光是對比、晝光率是室內相對室外的比例。</p>
+      <p>這些東西一個都不用背，你只要願意在考場上花三秒鐘把自己放進那個空間裡。</p>
+      <hr>
+      <h2>記方向，不記數字</h2>
+      <p>跟結構那篇一樣的原則，環控甚至更明顯。</p>
+      <p>這科幾乎每一題都在問「增加會怎樣」「越大越好還是越小越好」「哪個影響最大」。所以你要建立的是一整套正比反比的方向感：</p>
+      <p>K 值（熱傳透率）越小越隔熱。 殘響時間跟房間體積成正比、跟吸音力成反比——空的大房間一定很吵。 隔音量跟牆的重量有關，面密度加倍大約多 6 分貝，記這個關係就好，別記表。 換氣次數越高空氣越乾淨，但能耗也越高，所以永遠有一個平衡點。 遮陽係數越低越擋日射。</p>
+      <p>方向對了，四個選項通常就剩一個。你不需要知道 K 值是 2.5 還是 3.0，你只需要知道它該變大還是變小。</p>
+      <hr>
+      <h2>公式題只留最便宜的那幾個</h2>
+      <p>環控有計算題，但比結構溫和很多，而且集中在固定那幾個。</p>
+      <p>值得留的： 殘響時間、換氣量與換氣次數、照度與距離的關係、K 值的加總（記得是熱阻相加、再倒過來）、簡單的日射得熱。這幾個公式短、代一次就出來、而且一出再出再出，練熟就是穩定的分數。</p>
+      <p>直接放棄的： 要查表、要多段推導、要你算外殼耗能指標那種。算完那一題的時間，你可以判斷完五題觀念題。</p>
+      <p>一樣的原則：你的分數是從觀念題來的。 計算題在環控是配菜不是主餐，不要本末倒置。</p>
+      <hr>
+      <h2>設備那一塊，當構造在寫</h2>
+      <p>環控後半段的設備題——空調、給排水、消防、電氣——它的性格其實跟建築構造比較像，是「流程」和「配置」的記憶，不是物理。</p>
+      <p>所以用構造那套打就好：記最常見的那幾種系統的流程順序、各自最大的優點和最致命的缺點，然後放棄冷門的。</p>
+      <p>給排水記重力方向跟存水彎為什麼要有水封，消防記偵測與撒水的觸發邏輯，空調記幾種主要系統各適合什麼規模的建築。搞熟這些，剩下的就是判斷。</p>
+      <p>冷門設備題就放棄，要有不求甚解的精神。</p>
+      <hr>
+      <h2>判斷法在這科的用法</h2>
+      <p>延續林群祐判斷法，環控有一個特別好用的版本：</p>
+      <p>這科的錯誤選項，最常見的手法就是把方向反過來寫。 「越大越好」改成「越小越好」、「高頻」改成「低頻」、「外側」改成「內側」、「正比」改成「反比」。因為對出題老師來說，這是最省力的作法。</p>
+      <p>所以當你看到四個選項在講同一個物理量、只有大小或方向不同的時候，那題就是純方向題，跟你有沒有讀書無關，跟你有沒有把身體放進那個空間有關。</p>
+      <p>另外，環控的選項裡如果出現「可完全阻絕」「不需考慮」「完全不受影響」這種把話講死的敘述，通常都是錯的。物理世界沒有這麼乾脆的事情。</p>
+      <hr>
+      <h2>練習的節奏</h2>
+      <p>跟前面幾科一樣，不重複太多：</p>
+      <p>不看書，先裸寫 5 年。</p>
+      <p>統計你錯在哪一區（光？熱？空氣？音？設備？），把力氣放在錯最多而且最常考的那區，不要平均分配。</p>
+      <p>2 選 1、3 選 1 標記起來，用數據決定你該猜還是該想。</p>
+      <p>不會的丟 AI，問「為什麼是這個方向」，不要問「公式怎麼推」。</p>
+      <p>重複，寫到每次都能 65-75 分，就進入有機會通過的階段了。</p>
+      <p>若你進入聽牌階段（剩不到三科），請把分數線提高到 70-78 分。</p>
+      <p>這科尤其適合用垃圾時間寫，因為題目短、判斷快，通勤十分鐘可以寫十題。不要排課表，不要規定自己幾號寫完哪裡，養成習慣比較重要。</p>
+      <hr>
+      <h2>大格局的思維</h2>
+      <p>環控跟法規、構造一樣，是花時間就會過的科目，所以危險的地方也一樣：它會讓你有事情做。</p>
+      <p>翻講義、整理比較表、把熱工那一章重新讀懂——這些都很有成就感，而且比坐在桌前面對一張空白的大設圖紙舒服太多。人都會逃到自己擅長的地方去。</p>
+      <p>但你要記得，學科每年抽到簡單的年份就會跟著過，大圖不會自己過。</p>
+      <p>這科穩定 65 分以上就收手，剩下的心力請確實地花在大圖兩科。（完整策略請參照我的置頂貼文）</p>
+      <p>有時候走的越慢，才能走得越遠。</p>
+      <p>一樣有問題都可以私訊我。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <a href="jiegou.html"><span class="lbl">← 上一篇</span><span>建築結構</span></a>
+    <a href="fudi.html" class="to-right"><span class="lbl">下一篇 →</span><span>敷地計畫申論題</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

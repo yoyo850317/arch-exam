@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>敷地計畫申論題 · 建築師考試策略顧問</title>
+<meta name="description" content="圖說邏輯與 Diagram 思維，讓老師 10 秒看懂你在想什麼">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">敷地計畫與都市設計</span>
+    <h1 class="art-title">敷地計畫申論題</h1>
+    <p class="art-sub">圖說邏輯與 Diagram 思維，讓老師 10 秒看懂你在想什麼</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <p>早安，敷地的申論題絕對是畫圖為主</p>
+      <p>首先你要想最核心的問題，你的圖老師看多久，一張會通過的圖老師頂多看10秒，不會過的圖，老師看2.3秒，所以與其寫作文，不如用最快速的方式讓老師懂你對申論的理解，畫圖和把整個申論題都製作成一個大的diagram就是我認為最好的答題方式。</p>
+      <p>那首先我們要看申論題跟下面的題目有沒有關聯，有關聯的話最好是圖面可以互相呼應，可以拉線過去表示，建立你對整張題目理解的結構，記住，用條列式和列重點的方式來架構你的申論題，老師只需要讀懂你的副標題就知道你在想什麼就好，切勿用寫作文方式寫申論，考試的重點是中等大小的字而不是小字。</p>
+      <p>至於準備，一樣都不要看書看講義，而是直接每題都寫，只練考古題，不想花太多時間我下面示範一張給你，今年的題目，把東西都整理好後，先論述你對韌性都市的看法，然後根據每個他提出來或沒提出來的，畫一些小圖，而後把整張圖面規劃好，你這樣練習後，拿去給別人評價，不好就再修改，直至你完善你的作業流程。</p>
+      <p>也可以把題目丟給AI，看他是如何思考，但第一次畫，永遠都是自己先讀先畫，不要一開始就丟AI。</p>
+      <p>以下是我的圖和我丟給AI的回應:</p>
+      <p>…….有那些立體化作為？</p>
+      <p>幫我用條列式並簡短回答</p>
+      <p>在極端氣候的挑戰與韌性城市的目標下，敷地計畫將都市空間從「平面地表」延伸至「立體多層次」的規劃。以下為各面向的立體化作為：</p>
+      <p>1. 防洪立體化</p>
+      <p>垂直滯洪與滯滲： 改變傳統僅靠地下排水道的方式，利用建築物裙樓平台、露台設置「空中滯洪池」或「綠屋頂」，在暴雨初期攔截雨水。</p>
+      <p>多功能立體防洪空間： 地下層平時作為停車場、公共廣場或體育場，暴雨時則可彈性切換為大型地下滯洪庫（如地下蓄水結構），延緩洪峰。</p>
+      <p>2. 綠化立體化</p>
+      <p>垂直綠化與生態跳島： 敷地計畫不再局限於地面公園，而是透過建築外牆的「垂直綠牆」、高樓層的「空中花園」，建構都市立體生態廊道與鳥類跳島。</p>
+      <p>微氣候調節： 利用不同高度的綠化植栽，遮陽並阻擋熱輻射，緩解高層建築物間的都市熱島效應，創造立體通風廊道。</p>
+      <p>3. 水資源立體化</p>
+      <p>雨水回收系統垂直整合： 從屋頂高處進行雨水收集，利用重力向下輸送，經過各層樓的過濾系統，作為景觀、中水（沖廁）及灌溉使用。</p>
+      <p>透水與蓄水層疊： 建築基地地面層採用透水鋪面，下方結合地下水入滲與大型蓄水池，形成地表、地下相互循環的立體水體網絡。</p>
+      <p>4. 替代能源立體化</p>
+      <p>立體能源擷取界面： 將太陽能光電板從傳統屋頂延伸至建築外牆，採用「建築整合太陽能（BIPV）」；並在高樓層之間的風道設置微型風力發電。</p>
+      <p>區域微電網： 利用高低層空間差，規劃立體化的儲能設施與智慧電網，確保極端天氣下單棟建築或社區能維持基本自主電力。</p>
+      <p>5. 避難通道立體化</p>
+      <p>空中與地下雙軌通道： 突破地面水淹或倒塌阻斷的限制，利用「空中通廊（Skywalks）」連接各高層建築，並與「地下街/地下人行系統」串聯。</p>
+      <p>立體避難節點： 將 Kevin Lynch 提及的「節點」與「地標」立體化，高層建築的避難層或中庭平時為公共交誼空間，災時即轉為高處避難與搜救平台。</p>
+      <p>6. 空間彈性立體化</p>
+      <p>高適應性多功能空間： 建築物的地面層設計為可拆卸或易清理的防水結構（平時為半戶外廣場），將關鍵基礎設施（如變配電房、機房）垂直遷移至二樓以上或高處。</p>
+      <p>災時機能垂直調配： 透過立體交通（電梯與安全梯），災時能在數小時內將低層受災區的功能，迅速向上移轉至安全的高樓層防禦空間。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <a href="huankong.html"><span class="lbl">← 上一篇</span><span>建築環境控制</span></a>
+    <a href="sheji.html" class="to-right"><span class="lbl">下一篇 →</span><span>建築計畫與設計</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

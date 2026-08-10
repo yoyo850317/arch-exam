@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>淺論建築師考試 · 建築師考試策略顧問</title>
+<meta name="description" content="精明的人利用規則——電風扇通過法與考試的核心邏輯">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+
+    .img-wide{width:100vw;max-width:1200px;position:relative;left:50%;
+              transform:translateX(-50%);margin:44px 0;display:block}
+    .img-wide img{width:100%;display:block;border:1px solid var(--border);background:#fff}
+    .img-cap{font-size:12.5px;color:var(--muted);text-align:center;
+             margin-top:12px;line-height:1.7;padding:0 24px}
+    .img-cap a{color:var(--accent);text-decoration:none}
+    @media(max-width:1260px){.img-wide{max-width:calc(100vw - 48px)}}
+    @media(max-width:700px){.img-wide{max-width:calc(100vw - 24px);margin:32px 0}
+                            .img-cap{font-size:12px}}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+
+    .img-wide{width:100vw;max-width:1200px;position:relative;left:50%;
+              transform:translateX(-50%);margin:44px 0;display:block}
+    .img-wide img{width:100%;display:block;border:1px solid var(--border);background:#fff}
+    .img-cap{font-size:12.5px;color:var(--muted);text-align:center;
+             margin-top:12px;line-height:1.7;padding:0 24px}
+    .img-cap a{color:var(--accent);text-decoration:none}
+    @media(max-width:1260px){.img-wide{max-width:calc(100vw - 48px)}}
+    @media(max-width:700px){.img-wide{max-width:calc(100vw - 24px);margin:32px 0}
+                            .img-cap{font-size:12px}}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">總論</span>
+    <h1 class="art-title">淺論建築師考試</h1>
+    <p class="art-sub">精明的人利用規則——電風扇通過法與考試的核心邏輯</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <h2>淺論建築師考試</h2>
+      <p>精明的人利用規則，</p>
+      <p>無關的人嘲笑規則，</p>
+      <p>無知的人抱怨規則。</p>
+      <figure class="img-wide">
+        <img src="../images/stats-table.jpg" alt="專技建築師高等考試 歷年分科及格與錄取人數統計表（90-114年）" loading="lazy">
+        <figcaption class="img-cap">專技建築師高等考試 歷年分科及格與錄取人數統計表（90–114 年）<br>資料整理：黃信銘建築師。看各科及格率的波動幅度，就知道為什麼「電風扇」是真的。</figcaption>
+      </figure>
+      <hr>
+      <p>先從頭來思考，為什麼建築師考試的規則這麼不一樣?四年內過六科即通關。</p>
+      <p>核心邏輯很簡單，因為大設小設結構三關一次通的不可控，除非你是人上人又運氣好，不然這三科一次過的概率就是很低，所以考試院修改規則，讓建築師的及格變為4年內過6科的及格制。</p>
+      <hr>
+      <p>既然我們了解這些，那下一步來看，建築師考試原則上就是考”結構 大設 小設”這三門科目，其他都是無關緊要想過就能過的科目，而且隨著每年的科目難度都會有波動，我們應該採取的最優解策略就會是我發明的:”電風扇通過法”。</p>
+      <p>每年都帶著每科都有機會60分的準備，去享受這個波動，考的簡單的題目，就被吹到及格，考太難的科目，就明年再來。</p>
+      <hr>
+      <h2>電風扇通過法</h2>
+      <p>又可以透過了解數據來提升勝率。</p>
+      <p>笨的人抱怨數據，認真的人拆解數據，這個黃信銘建築師做的表基本上每年都要存，並學會從中找規律，這件事本身甚至比讀書更重要。</p>
+      <p>我們會從中發現到”創新低後必然回升”，雖然聽起來像是廢話，但細品之後又是人性。</p>
+      <hr>
+      <p>”創新低後必然回升”，為什麼會發生這件事?</p>
+      <p>或是為什麼及格率的波動會這麼大?</p>
+      <p>原因是，出考題者對自己考題難度的誤判。</p>
+      <p>身為一個有出過兩年國小生段考考題的人，我可以負責任的告訴你，連這種最簡單的正式考試，我預估出來的平均分還是會差個5~10分。</p>
+      <p>這代表著什麼?出題老師有時候也會納悶:”乾，這種題目都能考這麼爛，這樣會被上級罵。”於是，帶著這股壓力，隔年的考題，至少會是”**出題老師認為的簡單考題**”(很重要筆記起來)。</p>
+      <hr>
+      <p>從圖中我們可以得知，創新低後隔年通過率提升的機率超過90%，而新低之後出現新高的機率也很高，驗證了我的說法。</p>
+      <p>另外要提一個我認為我跟其他人一個看法很不同的觀點，閱卷老師(改題者)不care通過率，通過率是交給出題老師負責的。</p>
+      <p>這邏輯是建立在，如果連改題老師都收到今年要改鬆一點/緊一點，那通過率會出現更浮誇的極端值。</p>
+      <hr>
+      <p>那知道這些能幹嘛?</p>
+      <p>身為電風扇通過法的執行者，你應該優先準備今年通過率很低的科目，同時也在其他科目準備能夠60分的實力，讓時間成為你的夥伴，每年放輕鬆心態去抽大小設，結構在過程中抽到簡單年份通過，用輕鬆的心態，順利考上建築師。</p>
+      <p>而已經聽牌的準建築師們其實不用看這篇，因為你要做的就是在你重要三科被洗掉之前，認真準備考過剩下的幾科。</p>
+      <hr>
+      <p>所以這件事情其實跟聯盟戰棋比賽很像，規則為每場8人比賽，依據名次獲得分數，先達到積分20的人，進入聽牌局，進入後獲得第一的人奪冠。</p>
+      <p>所以你的策略不應該是每場都想要獲得第一，而是快速用每場最低阻力狀態下獲得分數，爭取早日進入聽牌局。</p>
+      <p>並在聽牌局拿最後一名也沒關係，全力做上限，爭取第一奪冠，找到比賽的規則擬定正確策略，才是最容易成功的道路。</p>
+      <hr>
+      <p>為什麼要寫這篇，是因為我觀察到很多一輪內沒過的心態會崩掉的人，我認為他們花太多時間去讀那些想過就過的學科，進而影響到最重要三科抽獎的得失心。</p>
+      <p>於是我寫了這篇文想要來幫助那些還陷於這泥潦，和想要新加入這門考試的人。</p>
+      <hr>
+      <p>身為大小設都60分的咖，不敢大談術科。</p>
+      <p>但身為學科無腦過兩輪的我，法規 構造和環控，我敢說我絕對是花最少時間準備就能通過的權威。</p>
+      <hr>
+      <p>關注我，下集教你用”林群祐判斷法”，怎麼花100元+免費chatGPT，免補習，免請假一年花兩個月就能準備通過這些垃圾學科。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <span></span>
+    <a href="xulun.html" class="to-right"><span class="lbl">下一篇 →</span><span>建築師考試緒論</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

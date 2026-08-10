@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>單選題，你的對手究竟是誰？ · 建築師考試策略顧問</title>
+<meta name="description" content="期望值思維與選擇題的本質，重新理解及格制考試怎麼打">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">總論</span>
+    <h1 class="art-title">單選題，你的對手究竟是誰？</h1>
+    <p class="art-sub">期望值思維與選擇題的本質，重新理解及格制考試怎麼打</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <p>【單選題，你的對手究竟是誰?】</p>
+      <p>(建築師考試學科篇)</p>
+      <p>傳統考試裡，都是要求分數考越高越好。</p>
+      <p>但在有難度的考試裡，有些時候”分數”只是一個手段——</p>
+      <p>我們都一直習慣於讀書讀得多=考試會考得高分的單向思維，但從來都沒有想過，不同的考試規則，有不同的方法來達到你想要的結果。</p>
+      <hr>
+      <p>1.選擇題的本質。</p>
+      <p>選擇題，都不論題目與選項，你的答對機率就是1/4。</p>
+      <p>當今天題目是</p>
+      <p>1. ⏃⍀⟒ ⊬⍒⎍ ⌰⟟⌇⏁⟒⋏⟟⋏☌? ⏁⊑⟒ ⌇⏁⏃⍀⌇ ⏃⍀⟒ ⏃⌰⟟☌⋏⟒⎅. ⟊&#x27;⏃⍑⍀ ☍⏃-⏁⟒⌰ ⍙⟒⍀⟟⏁⏃?</p>
+      <p>(A) ⏁⟒⌰        (B) ⟟⋏☌         (C) ⟒ ⌇⏁        (D) ⍀⟒</p>
+      <p>這種題目，你跟Elon Musk來回答，答對的機率都是1/4。</p>
+      <p>所以題目越難，某些時候對你不一定越不利，而是你要找到，如何在同樣規則下，更勝過別人的方法。</p>
+      <hr>
+      <p>2.期望值的思維。</p>
+      <p>而如果今天是及格制，60分及格，題數80題的一門考科?你有沒有想過，你需要完全掌握的題目是幾題，就可以碰到60分?</p>
+      <p>思考快速的你很快就會想到60/100*80=48題，答對48題就能及格，但真的需要完全會48題的題目才能60分嗎?</p>
+      <p>絕對不是，因為你會填滿80題的選項，所以就算整張考卷都用猜的，你的期望值分數也是25分。</p>
+      <p>所以如果今天在最極端的情況下，你不會的題目都用猜的時候，</p>
+      <p>你需要完全掌控的題數:</p>
+      <p>x*1.25+(80-x)*1.25*1/4≥60</p>
+      <p>x ≥37.333。</p>
+      <p>也就是說你只要確定”38題”，就算剩下的選項都填C，你的期望值都會支持你通過這門考試，38題已經小於總題數的一半，等於你只會一半不到的題目就能過關。</p>
+      <p>而現實狀況甚至更簡單，因為很常你有能力把選項刪到剩下兩個，這時候你的期望值就大幅提高，因為你猜對題目的機率一下子從1/4變成一半。</p>
+      <p>所以如果只為了追求及格，通常一張考試裡面，我會估完全用猜的是5-7題，刪掉一個選項的也是5-7題，那我們重新計算一下要完全掌握的題目數量為:</p>
+      <p>x*1.25+(70-x)*1.25*1/2+5*1.25*1/3+5*1.25*1/4≥60</p>
+      <p>X約=20.17也就是21題</p>
+      <p>這意味著，你只要完全掌握21題，且有能力將剩下的都進入2選1的決鬥模式，就可以輕鬆在單選題及格制中獲得及格的分數，這就是期望值的思維。</p>
+      <hr>
+      <p>3.如何掌握這21題?</p>
+      <p>答案非常簡單，考古題，如果一張考卷裡面沒辦法超過30%的題目，可以在歷屆10年內的題目中，被追循痕跡，那是出題老師的失職，這個我下一篇再教大家與分析，這篇會著重講下面更重要的部分。</p>
+      <hr>
+      <p>4.單選題的考試，你的對手就只有出題老師。</p>
+      <p>這不是一句幹話，但你寫題目時，一定要從答題思維，轉變成出題思維，</p>
+      <p>你要去揣測，出題老師會用什麼想法，把正確答案藏起來。</p>
+      <p>什麼樣的情況下，會是誘導你的選項?</p>
+      <p>什麼樣的情況下，會出現人性的弱點?</p>
+      <p>什麼樣的情況下，可以很快速地把兩個選項刪掉?</p>
+      <p>你的對手不再是題目，而是出題老師。</p>
+      <p>隨著判斷法練至大成，有些題目，我甚至不用看問題，我只需要看四個選項，就能夠猜出答案為哪個。</p>
+      <p>林群祐判斷法，正是以此概念下，更加延伸。</p>
+      <hr>
+      <p>5.什麼是林群祐判斷法?</p>
+      <p>跟一般人想的不一樣，我在面對這門考試的時候，一直在想是誰來出考卷，誰來改考卷，不斷思考下，終於被我想到可能突破的破綻。</p>
+      <p>這門考試跟台灣全國性重要考試(超過10萬人ex:學測/基測)最不一樣的地方，就是在於他的出題老師不是身經百戰的出題老師。</p>
+      <p>這些人更像是我們會在學校遇見的教授，巷弄裡的鄰居，公園遇到的大哥大姊，他們可能會著重在怎麼抓好題目的深度與範圍，但他們在出選項的時候，絕對不像大考的出題老師這麼細膩。</p>
+      <p>這就是我們的突破口，”林群祐判斷法”應運而生。</p>
+      <p>論知識的深度與對建築專業性上的理解，這些出題教授我都是非常尊重且尊敬，但論對生活上的投機取巧與奸詐，這些出題教授可能遠不如我用心。</p>
+      <p>所以我在其中發現了很多規律，這些規律在於選項的出題難易度。</p>
+      <p>文章篇幅受限，先舉個簡單例子，且會根據不同考科有不同見解。</p>
+      <p>※通常最好判斷且最多的題目，就是下列選項何者”錯誤”，</p>
+      <p>如果今天已經選到剩下兩個選項，一個選項的敘述為是或不是，另一個選項為解釋一個名詞</p>
+      <p>EX: Low-E 是指低輻射（Low Emissivity）的意思，Emissivity是指物體吸收了熱量之後再將能量輻射出去的能力。</p>
+      <p>這種類型除非我明確知道他錯，不然我絕對不會選這種敘述為錯誤。</p>
+      <p>因為對於出題者來說，發明一個新的名詞來解釋這個舊有的名詞所需要耗費的心力，遠大於把另外一個選項的不能使用改成可以使用，</p>
+      <p>所以【基於人性上的偷懶，通常答案會是是非題形式上的論述。】</p>
+      <hr>
+      <p>6.結語</p>
+      <p>林群祐判斷法需要根據不同考科有不同的思維模型，礙於文章篇幅之後再展開，但這篇文章中的論述，很值得一般沒想過這些事情的夥伴，重新思考一下學科的準備方式與邏輯。</p>
+      <p>接下來，我會根據6個學科各自寫一篇文章，來探討怎麼準備與怎麼判斷題目。</p>
+      <p>持續關注我，下篇繼續教你用”林群祐判斷法”，來從根本看不懂的選項之間，一樣可以選出正確答案，輕鬆且無腦的通過各門學科。</p>
+      <p>如果你喜歡/認同這樣的文章，順手點個讚或分享，不然有時候我會覺得很像自嗨而感到低落。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <a href="xulun.html"><span class="lbl">← 上一篇</span><span>建築師考試緒論</span></a>
+    <a href="shijian.html" class="to-right"><span class="lbl">下一篇 →</span><span>你該把時間花在哪裡？</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

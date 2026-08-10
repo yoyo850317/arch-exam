@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>營建法規與實務 · 建築師考試策略顧問</title>
+<meta name="description" content="從立法目的推答案，數字不用背也能選對">
+<style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{--bg:#F6F4F0;--ink:#111;--accent:#1B3E6B;--accent-light:#E8F0F7;
+          --muted:#6B6B6B;--border:#E0DBD5;--alt-bg:#EDEAE6;--white:#fff}
+    body{background:var(--bg);color:var(--ink);
+         font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC","Heiti TC",sans-serif;
+         line-height:1.65;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;padding:0 48px;
+         display:flex;align-items:center;justify-content:space-between;
+         background:rgba(17,17,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .nav-brand{color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none}
+    .nav-cta{background:#fff;color:var(--ink);padding:9px 22px;font-size:13px;font-weight:700;
+             text-decoration:none;display:inline-block;transition:opacity .2s}
+    .nav-cta:hover{opacity:.84}
+
+    .art-head{background:var(--ink);color:#fff;padding:132px 60px 64px;position:relative;overflow:hidden}
+    .art-head .grid{position:absolute;inset:0;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+      background-size:48px 48px}
+    .art-head-inner{position:relative;max-width:720px;margin:0 auto}
+    .art-cat{display:inline-block;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.6);
+             font-size:11px;letter-spacing:.12em;font-weight:700;padding:5px 13px;margin-bottom:26px}
+    .art-title{font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.15;
+               letter-spacing:-.02em;margin-bottom:18px}
+    .art-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8}
+    .art-body{max-width:720px;margin:0 auto;padding:64px 60px 88px}
+    .art-body h2{font-size:22px;font-weight:900;line-height:1.35;margin:16px 0 20px;
+                 letter-spacing:-.01em;color:var(--ink)}
+    .art-body h2::before{content:"";display:block;width:34px;height:3px;
+                         background:var(--accent);margin-bottom:16px}
+    .art-body p{font-size:16px;line-height:2.0;margin-bottom:20px;color:#2A2A2A}
+    .art-body p strong{font-weight:800;color:var(--ink)}
+    .art-body hr{border:none;height:1px;background:var(--border);margin:44px 0}
+    .art-body img{width:100%;display:block;margin:32px 0;border:1px solid var(--border)}
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{background:var(--ink);color:#fff;padding:80px 60px;text-align:center}
+    .art-foot-inner{max-width:560px;margin:0 auto}
+    .art-foot h3{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.2;margin-bottom:18px}
+    .art-foot p{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:36px}
+    .btn-line{background:#06C755;color:#fff;padding:16px 46px;font-size:16px;font-weight:700;
+              text-decoration:none;display:inline-block;transition:opacity .2s}
+    .btn-line:hover{opacity:.88}
+    .art-nav{background:var(--alt-bg);padding:36px 60px;border-top:1px solid var(--border)}
+    .art-nav-inner{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .art-nav a{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none;
+               display:flex;flex-direction:column;gap:4px;max-width:45%}
+    .art-nav a:hover{opacity:.7}
+    .art-nav .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:700}
+    .art-nav .to-right{text-align:right;align-items:flex-end}
+    .footer{background:#090909;color:rgba(255,255,255,.28);padding:22px 60px;font-size:12px;
+            display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    @media(max-width:700px){
+      .nav{padding:0 20px}
+      .art-head{padding:104px 24px 52px}
+      .art-body{padding:48px 24px 64px}
+      .art-body p{font-size:15.5px;line-height:1.95}
+  
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:180px; height:180px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+    .art-foot-inner{max-width:700px}
+    .art-foot{padding:64px 24px}
+      .art-nav{padding:28px 24px}
+      .footer{padding:20px 24px;flex-direction:column;align-items:flex-start}
+    }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-brand">建築師考試策略顧問</a>
+  <a href="../consult.html" class="nav-cta">預約諮詢</a>
+</nav>
+
+<header class="art-head">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="art-head-inner">
+    <span class="art-cat">營建法規與實務</span>
+    <h1 class="art-title">營建法規與實務</h1>
+    <p class="art-sub">從立法目的推答案，數字不用背也能選對</p>
+  </div>
+</header>
+
+<article class="art-body">
+      <p>【建築師考試-營建法規與實務】</p>
+      <p>先講清楚，我的方法是60分的準備方法，如果你剩3科內，請在我的基礎上自行增加心力。</p>
+      <hr>
+      <p>首先你要做的第一件事情就是不要去報補習班，如果你已經報補習班了，沒關係，現在止損，把課本丟掉或賣掉或送人，你的人生已經不需要這本書了，因為你完全不需要學會這些東西，你該做的事情就是把選擇題會出的題目用盡各種方法選出正確的答案。</p>
+      <p>法規對一般人來說就是要記憶，一般來說你會因為選錯選項而後悔背的不夠熟，於是開始抄各式各樣的法規在自己的筆記本上，把腦容量都塞滿各條法條，樓高限制3.2M，防火時效C類建築，超過14層牆壁兩小時….等等。</p>
+      <p>然後越記越慌，越慌越抄，導致時間一直花在上面，光是把技術規則的東西抄完，一個月就過去了，這樣哪有時間去準備其他科目。</p>
+      <p>所以你準備法規的方式應該直接拆成兩個大方向:</p>
+      <p>只準備常考的</p>
+      <p>不要記數字，用立法者的邏輯去推演</p>
+      <hr>
+      <h2>何謂法律</h2>
+      <p>我們先來思考法律的定義，法律最重要的事情就是出事了可以究責，既然是究責，那就會有獲利方與受害方。</p>
+      <p>而獲利方通常都是制定法律的人，所以法律的制定方，通常是可以脫責的人，你的腦內要建立好流程，知道誰是該負責任的人，誰是不相關的人，很多題就已經可以選了。</p>
+      <hr>
+      <h2>大原則</h2>
+      <p>我們這個流派的底層邏輯就是，同樣的題目ALWAYS一出再出再出，所以讀兩次課本不如寫三次題目。</p>
+      <p>相信我，只要你10年的考古題可以寫重複4次，你通過的機率至少85%。</p>
+      <p>如果你是剛畢業也完全沒有看書的人，更好，直接開始原地寫題目，從題目中開始準備就好，你大概寫到第三年就知道要怎麼去準備了，寫的時候不要一直對答案，如果你忍得住的話，最好寫兩三年再對答案就好。</p>
+      <p>很多人會忍受不住每次寫出來就3.40分的分數，想要跑去讀書，但你想走捷徑就是要能人所不能，違反人性才有機會成功，再次記住我說的話，把課本扔掉，寫歷屆就好。</p>
+      <hr>
+      <h2>只記一個固定的數值，作為基準選擇答案</h2>
+      <p>你在面對同樣類型題型的時候，不要記住列表的所有數字，而是記一個中間值，並用你的腦類推，題目問的是比你記得嚴還是更寬鬆，從這個相對關係去選出正確答案。</p>
+      <p>像樓梯淨高190就是防撞頭 無障礙迴轉半徑150就是要有輪椅迴轉空間，去了解法條制定數字的關係和背後邏輯，再遇到比較鬆的處境減少數字，更嚴謹的地方EX:無障礙，增加餘地空間，記一組數字就好，用這組數字慢慢推。</p>
+      <p>或是公寓大廈管理條例，根據重要程度分配，有關產權或是與金錢糾紛很大的，就會最嚴謹2/3到場，或是投票，記住最嚴格的那個就好，其他的用寬鬆程度去推算。</p>
+      <p>防火記住一般H-2的防火時效，根據公共危險程度去判斷，一小時還是更久。</p>
+      <hr>
+      <h2>一定要做好判斷題</h2>
+      <p>依建築技術規則規定，下列何種建築物應辦理防火避難綜合檢討評定？</p>
+      <p>A/高度達 25 層供建築物用途類組 H-2 組使用之高層建築物</p>
+      <p>B/高度達 25 層供建築物用途類組 H-1 組使用之高層建築物</p>
+      <p>C/高度 60 公尺供建築物用途類組 H-2 組使用之高層建築物</p>
+      <p>D/高度 85 公尺供建築物用途類組 H-2 組使用之高層建築物</p>
+      <p>首先看到這題基本上分數已經送你半題了，先把A/C劃掉，因為H1嚴謹程度&gt;H2，85&gt;60，所以只需要在BD選一個就好，25*3.2=80，AD的差距只有5公尺，而B這個H-1選項即使你不知道他是高密度的住宅，那也不會是選D這個差距這麼close的選項，所以選(B)拿到這題的分數。</p>
+      <p>從中我完全不知道這整句和段落在講什麼和記住任何數字，只需要判斷ABCD哪個最有可能有危險，就可以選出答案，就算你BD選不出來，那也只是猜1/2，獲得這題一半的期望值</p>
+      <hr>
+      <h2>腦容量只記CP值高的東西</h2>
+      <p>營造法 技術規則 建築師法 公寓大廈管理條例 無障礙 還有一出再出再出的題目 剩下的基本上都可以記邏輯或現場判斷就好</p>
+      <p>只需要記和讀這些東西就好，考題範圍沒有這麼多這麼廣，來來去去就是這幾樣幹東西，所以你要做的事情就是超大量的寫題目，相信我，你寫超過7年的歷屆你自己就會知道哪些東西你需要記起來。</p>
+      <p>永遠不要去開課本或是找講義，你的課本就是手上的歷屆考題。</p>
+      <p>遇到不會或是寫錯的，複製起來丟進CGPT或是任何相關的AI，或GOOGLE搜尋就好，找不到就直接放棄，要有不求甚解的精神。</p>
+      <hr>
+      <h2>不要浪費太多時間</h2>
+      <p>讀萬卷書不如行萬里路，在純選擇題的時候更是這樣，多看兩小書不如多寫20題考古題，寫過就再寫重寫都沒關係。</p>
+      <p>而準備的時候千萬不要把它弄得很正式，一定要一次寫完一回，規定時間排程幾月幾號寫完哪些，都不用。</p>
+      <p>最好是一邊打LOL一邊寫，或是邊聽Podcast寫，通勤寫個幾題，用各種垃圾時間去寫，像我前年還在國小教書的時候，就是空堂時間去圖書館寫個幾題，一邊寫一邊玩，把它養成一個考前的習慣，沒有負擔才走得長遠。</p>
+      <p>過了高中讀書的階段，不可能再用以前的方法看書，你越是積極越是用力，得到反饋越差的時候，就越是走不遠。</p>
+      <hr>
+      <h2>總結</h2>
+      <p>這科還有很多細節和訣竅，但我也無法憑空整理乾淨和清楚，只有把我覺得最重要的觀念打出來，若您有疑慮，可以在留言區貼題目或是想法討論，害羞也可以私訊我，如同我之前提到的，為什麼要寫考試方法?是因為我觀察到很多一輪內沒過的心態會崩掉的人，我認為他們花太多時間去讀那些想過就過的學科，進而影響到最重要三科抽獎的得失心。</p>
+      <p>於是我寫了這篇文想要來幫助那些還陷於這泥潦，和想要新加入這門考試的人。</p>
+      <p>有時候走的越慢才能走得越遠。</p>
+</article>
+
+<section class="art-foot">
+  <div class="art-foot-inner">
+    <h3>看完了，接下來呢？</h3>
+    <p>如果你想知道這套方法套在你身上該怎麼調整，<br>私訊我你目前幾科在手、今年打算考哪幾科。</p>
+    <div class="contact-box">
+      <div class="qr-wrap">
+        <img src="../images/line-qr.jpg" alt="LINE QR code" class="qr">
+        <span class="qr-hint">掃描加入 LINE</span>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-label">LINE ID</span>
+          <span class="contact-value">magiconly</span>
+        </div>
+        <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+        <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="art-nav">
+  <div class="art-nav-inner">
+    <a href="shijian.html"><span class="lbl">← 上一篇</span><span>你該把時間花在哪裡？</span></a>
+    <a href="gouzao.html" class="to-right"><span class="lbl">下一篇 →</span><span>建築構造與施工</span></a>
+  </div>
+</nav>
+
+<footer class="footer">
+  <span><a href="../index.html" style="color:rgba(255,255,255,.5);text-decoration:none">← 回首頁</a></span>
+  <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> · LINE ID: magiconly</span>
+</footer>
+</body>
+</html>

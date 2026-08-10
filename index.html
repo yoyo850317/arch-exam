@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建築師考試策略顧問 · 台中</title>
+  <meta name="description" content="建築師考試全科策略諮詢。電風扇通過法——根據你的個人條件，給你最優化的準備策略。台中面談或視訊，大設敷地圖批改。">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --bg:     #F6F4F0;
+      --ink:    #111111;
+      --accent: #1B3E6B;
+      --accent-light: #E8F0F7;
+      --muted:  #6B6B6B;
+      --border: #E0DBD5;
+      --alt-bg: #EDEAE6;
+      --white:  #FFFFFF;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei",
+                   "Noto Sans TC", "Heiti TC", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 56px; padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(17,17,17,0.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .nav-brand {
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: #fff; color: var(--ink);
+      padding: 9px 22px; font-size: 13px; font-weight: 700;
+      border: none; cursor: pointer; letter-spacing: 0.02em;
+      text-decoration: none; display: inline-block;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .84; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--ink); color: #fff;
+      padding: 136px 60px 96px;
+      position: relative; overflow: hidden; min-height: 85vh;
+      display: flex; align-items: center;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-fade {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+      background: linear-gradient(transparent, var(--ink));
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 900px; margin: 0 auto; width: 100%; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.55);
+      font-size: 11px; letter-spacing: 0.14em; font-weight: 600;
+      padding: 5px 13px; margin-bottom: 36px; text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(46px, 7.5vw, 80px);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.025em; margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: rgba(255,255,255,0.38);
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255,255,255,0.58);
+      max-width: 480px; line-height: 1.85; margin-bottom: 52px;
+    }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--ink);
+      padding: 15px 36px; font-size: 15px; font-weight: 700;
+      border: none; cursor: pointer; text-decoration: none;
+      display: inline-block; transition: opacity .2s; letter-spacing: 0.01em;
+    }
+    .btn-white:hover { opacity: .86; }
+    .btn-ghost {
+      background: transparent; color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 14px 36px; font-size: 15px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+
+    /* ─── METHOD STRIP ─── */
+    .method-strip { background: var(--accent); color: #fff; padding: 44px 60px; }
+    .method-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: flex-start; gap: 52px; flex-wrap: wrap;
+    }
+    .method-left { flex-shrink: 0; }
+    .method-label {
+      font-size: 11px; letter-spacing: 0.14em; opacity: 0.5;
+      margin-bottom: 8px; text-transform: uppercase;
+    }
+    .method-title { font-size: 26px; font-weight: 900; letter-spacing: 0.01em; }
+    .method-divider {
+      width: 1px; background: rgba(255,255,255,0.18);
+      align-self: stretch; min-height: 52px; flex-shrink: 0;
+    }
+    .method-text {
+      flex: 1; min-width: 260px;
+      font-size: 15px; line-height: 1.85; opacity: 0.8;
+    }
+
+    /* ─── SECTION SHARED ─── */
+    .section-eyebrow {
+      font-size: 11px; letter-spacing: 0.15em; font-weight: 700;
+      color: var(--muted); margin-bottom: 16px; text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900; line-height: 1.2; margin-bottom: 52px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services { padding: 96px 60px; }
+    .services-inner { max-width: 900px; margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 40px 36px;
+      transition: box-shadow .25s;
+    }
+    .service-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.07); }
+    .service-tag {
+      font-size: 11px; letter-spacing: 0.12em; font-weight: 700;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 22px;
+    }
+    .service-price {
+      font-size: 46px; font-weight: 900;
+      letter-spacing: -0.03em; margin-bottom: 4px;
+    }
+    .service-unit { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .service-desc {
+      font-size: 14px; line-height: 1.82;
+      color: var(--muted); margin-bottom: 26px;
+    }
+    .service-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .service-points li {
+      font-size: 14px; display: flex;
+      gap: 10px; align-items: flex-start; line-height: 1.55;
+    }
+    .service-points li::before {
+      content: "—"; color: var(--accent); font-weight: 900;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .service-note {
+      margin-top: 28px; font-size: 13px;
+      color: var(--muted); line-height: 1.75;
+    }
+
+
+    .consult-link {
+      display: block; margin-top: 28px; padding: 26px 32px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      transition: opacity .2s;
+    }
+    .consult-link:hover { opacity: .87; }
+    .cl-main { display: block; font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .cl-sub { display: block; font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.6; }
+    @media (max-width: 700px) { .consult-link { padding: 22px 24px; } }
+
+    /* ─── ARTICLES ─── */
+    .articles { background: var(--alt-bg); padding: 96px 60px; }
+    .articles-inner { max-width: 900px; margin: 0 auto; }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px; }
+    .cat-tab {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+      padding: 9px 18px; cursor: pointer; transition: all .18s;
+    }
+    .cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .cat-block { margin-bottom: 52px; }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-head {
+      display: flex; align-items: baseline; gap: 14px;
+      margin-bottom: 4px; padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .cat-name { font-size: 19px; font-weight: 900; letter-spacing: 0.01em; }
+    .cat-count { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: 0.05em; }
+    .cat-desc { font-size: 13px; color: var(--muted); margin: 14px 0 4px; line-height: 1.7; }
+    .article-item.soon { opacity: .5; }
+    .badge-soon {
+      display: inline-block; background: var(--border); color: var(--muted);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 3px 9px; margin-top: 8px;
+    }
+
+    .article-item {
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 20px;
+    }
+    .article-num {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      min-width: 28px; padding-top: 5px; letter-spacing: 0.05em; flex-shrink: 0;
+    }
+    .article-content { flex: 1; }
+    .article-tag {
+      display: inline-block; background: var(--accent-light);
+      color: var(--accent); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; padding: 3px 10px;
+      margin-bottom: 10px; text-transform: uppercase;
+    }
+    .article-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
+    .article-sub { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .article-link {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 4px;
+      margin-top: 10px; opacity: 0.7;
+      transition: opacity .2s;
+    }
+    .article-link:hover { opacity: 1; }
+
+    /* ─── CTA ─── */
+    .cta {
+      background: var(--ink); color: #fff;
+      padding: 104px 60px; text-align: center;
+    }
+    .cta-inner { max-width: 780px; margin: 0 auto; }
+    .cta-eyebrow {
+      font-size: 11px; letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.3); margin-bottom: 28px; text-transform: uppercase;
+    }
+    .cta-title {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 900; line-height: 1.12; margin-bottom: 24px;
+    }
+    .cta-sub {
+      font-size: 16px; color: rgba(255,255,255,0.52);
+      line-height: 1.85; margin-bottom: 52px;
+    }
+    .cta-row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .btn-line {
+      background: #06C755; color: #fff;
+      padding: 17px 52px; font-size: 16px; font-weight: 700;
+      border: none; cursor: pointer; text-decoration: none;
+      display: inline-block; transition: opacity .2s; letter-spacing: 0.02em;
+    }
+    .btn-line:hover { opacity: .88; }
+    .cta-hint { font-size: 12px; color: rgba(255,255,255,0.28); }
+
+
+    .contact-box { display:flex; align-items:center; justify-content:center;
+                   gap:48px; flex-wrap:wrap; margin-top:8px; }
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr { width:190px; height:190px; display:block; background:#fff;
+          padding:10px; border-radius:4px; }
+    .qr-hint { font-size:11px; letter-spacing:.12em; color:rgba(255,255,255,.35); }
+    .contact-info { display:flex; flex-direction:column; gap:12px; min-width:250px; }
+    .contact-row { display:flex; align-items:baseline; gap:12px;
+                   justify-content:center; margin-bottom:6px; }
+    .contact-label { font-size:11px; letter-spacing:.14em; font-weight:700;
+                     color:rgba(255,255,255,.35); }
+    .contact-value { font-size:22px; font-weight:800; letter-spacing:.04em; color:#fff;
+                     font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+    .btn-line { display:block; text-align:center; }
+    .btn-fb { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3);
+              padding:14px 40px; font-size:15px; font-weight:600; text-decoration:none;
+              display:block; text-align:center; transition:background .2s,border-color .2s; }
+    .btn-fb:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+    @media (max-width:700px){ .contact-box{gap:32px} .qr{width:158px;height:158px} }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #090909; color: rgba(255,255,255,0.28);
+      padding: 22px 60px; font-size: 12px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px; letter-spacing: 0.02em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 700px) {
+      .nav { padding: 0 20px; }
+      .hero { padding: 112px 24px 72px; min-height: auto; }
+      .method-strip { padding: 36px 24px; }
+      .method-divider { display: none; }
+      .services { padding: 72px 24px; }
+      .service-card { padding: 32px 24px; }
+      .articles { padding: 72px 24px; }
+      .cta { padding: 72px 24px; }
+      .footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-brand">建築師考試策略顧問</a>
+    <a href="consult.html" class="nav-cta">預約諮詢</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">台中 · 建築師考試諮詢</div>
+      <h1 class="hero-title">
+        精明的人<br>利用規則。<br>
+        <em>無知的人抱怨規則。</em>
+      </h1>
+      <p class="hero-sub">
+        建築師考試不是考你讀多少書，<br>
+        而是找到你個人條件下的最優解。<br>
+        把精力用在對的地方，節省你的時間。
+      </p>
+      <div class="btn-row">
+        <a href="#services" class="btn-white">查看諮詢方案</a>
+        <a href="#articles" class="btn-ghost">閱讀文章</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD STRIP -->
+  <div class="method-strip">
+    <div class="method-inner">
+      <div class="method-left">
+        <div class="method-label">核心方法</div>
+        <div class="method-title">電風扇通過法</div>
+      </div>
+      <div class="method-divider" aria-hidden="true"></div>
+      <p class="method-text">
+        每年帶著每科都有機會 60 分的準備，去享受難度的波動。
+        考的簡單就被吹到及格，考太難就明年再來。
+        真正的關鍵在於拆解數據、找規律，把時間精確分配到報酬最高的地方。
+      </p>
+    </div>
+  </div>
+
+  <!-- ARTICLES -->
+  <section id="articles" class="articles">
+    <div class="articles-inner">
+      <div class="section-eyebrow">文章分類</div>
+      <h2 class="section-title">建築師考試系列</h2>
+
+      <div class="cat-tabs" id="tabs">
+        <button class="cat-tab active" data-cat="all">全部</button>
+        <button class="cat-tab" data-cat="general">總論</button>
+        <button class="cat-tab" data-cat="law">營建法規</button>
+        <button class="cat-tab" data-cat="const">建築構造</button>
+        <button class="cat-tab" data-cat="struct">建築結構</button>
+        <button class="cat-tab" data-cat="env">環境控制</button>
+        <button class="cat-tab" data-cat="site">敷地計畫</button>
+        <button class="cat-tab" data-cat="design">建築計畫與設計</button>
+      </div>
+
+      <div class="cat-block" data-cat="general">
+        <div class="cat-head"><span class="cat-name">總論</span><span class="cat-count">4 篇</span></div>
+        <p class="cat-desc">整體策略、考試邏輯、時間分配。先看完這一區，再進各科。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">淺論建築師考試</div>
+            <div class="article-sub">精明的人利用規則——電風扇通過法與考試的核心邏輯</div>
+            <a href="articles/lunshu.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+        <div class="article-item">
+          <div class="article-num">02</div>
+          <div class="article-content">
+            <div class="article-title">建築師考試緒論</div>
+            <div class="article-sub">六科的性格與難易度，準備順序與心力該怎麼分配</div>
+            <a href="articles/xulun.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+        <div class="article-item">
+          <div class="article-num">03</div>
+          <div class="article-content">
+            <div class="article-title">單選題，你的對手究竟是誰？</div>
+            <div class="article-sub">期望值思維與選擇題的本質，重新理解及格制考試怎麼打</div>
+            <a href="articles/danxuanti.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+        <div class="article-item">
+          <div class="article-num">04</div>
+          <div class="article-content">
+            <div class="article-title">你該把時間花在哪裡？</div>
+            <div class="article-sub">時間、金錢、專注力的排序，以及為什麼省學科時間這麼重要</div>
+            <a href="articles/shijian.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="law">
+        <div class="cat-head"><span class="cat-name">營建法規與實務</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">純測驗題，80 題 × 1.25 分。用立法者邏輯推演，不靠死背。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">營建法規與實務</div>
+            <div class="article-sub">從立法目的推答案，數字不用背也能選對</div>
+            <a href="articles/fagui.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="const">
+        <div class="cat-head"><span class="cat-name">建築構造與施工</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">純測驗題，通過率最高的一科。用最低成本拿下，把時間留給大圖。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">建築構造與施工</div>
+            <div class="article-sub">扔掉課本，用解題技巧和 AI 打這一科</div>
+            <a href="articles/gouzao.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="struct">
+        <div class="cat-head"><span class="cat-name">建築結構</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">申論 40 分＋測驗 60 分。你不是要會算結構，是要在四個選項裡選對。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">建築結構</div>
+            <div class="article-sub">計算題的取捨、耐震觀念題的高 CP 值，以及申論怎麼挑邊站</div>
+            <a href="articles/jiegou.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="env">
+        <div class="cat-head"><span class="cat-name">建築環境控制</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">申論 40 分＋測驗 60 分。最不需要知識、最需要常識的一科。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">建築環境控制</div>
+            <div class="article-sub">比較表只記最強和最嚴重，把身體放進那個空間去想</div>
+            <a href="articles/huankong.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="site">
+        <div class="cat-head"><span class="cat-name">敷地計畫與都市設計</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">純申論與圖說。一張會過的圖，老師頂多看 10 秒。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">敷地計畫申論題</div>
+            <div class="article-sub">圖說邏輯與 Diagram 思維，讓老師 10 秒看懂你在想什麼</div>
+            <a href="articles/fudi.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="cat-block" data-cat="design">
+        <div class="cat-head"><span class="cat-name">建築計畫與設計</span><span class="cat-count">1 篇</span></div>
+        <p class="cat-desc">大設。通過率不到 10%，所以絕對不能用跟別人一樣的方法準備。</p>
+        <div class="article-item">
+          <div class="article-num">01</div>
+          <div class="article-content">
+            <div class="article-title">建築計畫與設計</div>
+            <div class="article-sub">畫一張挑不出錯誤的圖，以及六堂課的正確練習流程</div>
+            <a href="articles/sheji.html" class="article-link">閱讀全文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="services-inner">
+      <div class="section-eyebrow">服務方案</div>
+      <h2 class="section-title">
+        你需要的不是更多書，<br>而是更好的策略。
+      </h2>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-tag">全科策略諮詢</div>
+          <div class="service-price">NT$2,000</div>
+          <div class="service-unit">/ 60 分鐘 &nbsp;·&nbsp; 台中面談或視訊</div>
+          <p class="service-desc">
+            針對你目前的狀況給你一套最優化的準備策略。剩幾科、時間多少、
+            弱點在哪——我來告訴你接下來該讀什麼、不該讀什麼，以及時間怎麼分配。
+          </p>
+          <ul class="service-points">
+            <li>六科全科都可以談，不只設計科</li>
+            <li>根據當年度題目波動調整策略</li>
+            <li>明確告訴你哪些不需要準備</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <div class="service-tag">設計圖 / 敷地圖批改</div>
+          <div class="service-price">NT$500</div>
+          <div class="service-unit">/ 張 &nbsp;·&nbsp; 數量多可議價</div>
+          <p class="service-desc">
+            給你我看完圖後的直接判斷：這張圖在我看來會不會過、
+            哪裡要改、怎麼改。不是給鼓勵，是給明確建議。
+          </p>
+          <ul class="service-points">
+            <li>大設、敷地均可</li>
+            <li>遠端送圖即可，不用親自來</li>
+            <li>多張圖可議價</li>
+          </ul>
+        </div>
+
+      </div>
+      <p class="service-note">
+        ＊ 目前先開放少量名額。有興趣請先說明你現在幾科在手、今年打算考哪幾科，
+        我評估可以幫到你再回覆確認。
+      </p>
+      <a href="consult.html" class="consult-link">
+        <span class="cl-main">諮詢完整說明</span>
+        <span class="cl-sub">我需要你準備什麼、看圖會給你什麼、以及我不保證什麼 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="cta">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">開始諮詢</div>
+      <h2 class="cta-title">
+        想清楚你的策略，<br>比多讀一本書更有用。
+      </h2>
+      <p class="cta-sub">
+        私訊 LINE 告訴我你目前幾科在手、今年打算考哪幾科。<br>
+        我評估可以幫到你之後回覆，確認後安排時間。
+      </p>
+      <div class="contact-box">
+        <div class="qr-wrap">
+          <img src="images/line-qr.jpg" alt="LINE QR code" class="qr">
+          <span class="qr-hint">掃描加入 LINE</span>
+        </div>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span class="contact-label">LINE ID</span>
+            <span class="contact-value">magiconly</span>
+          </div>
+          <a href="https://line.me/ti/p/~magiconly" class="btn-line" target="_blank" rel="noopener">加入 LINE 好友</a>
+          <a href="https://www.facebook.com/lin.q.you.75/" class="btn-fb" target="_blank" rel="noopener">Facebook 私訊</a>
+          <span class="cta-hint">台中面談或遠端視訊均可</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>建築師考試策略顧問 · 台中</span>
+    <span><a href="https://www.facebook.com/lin.q.you.75/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.45);text-decoration:none">Facebook</a> &nbsp;·&nbsp; LINE ID: magiconly</span>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.cat-tab');
+    const blocks = document.querySelectorAll('.cat-block');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.cat;
+        blocks.forEach(b => {
+          b.style.display = (cat === 'all' || b.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
